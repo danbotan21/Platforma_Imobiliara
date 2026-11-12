@@ -1,0 +1,84 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Every color, font and shadow used by the app comes from here,
+ * so a change of brand color is a one-line change.
+ */
+@theme {
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-display:
+    'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+
+  --color-brand-50: #e9f6f3;
+  --color-brand-100: #d3eee8;
+  --color-brand-200: #bfe2dc;
+  --color-brand-300: #7fcdbd;
+  --color-brand-500: #14907f;
+  --color-brand-600: #0f766e;
+  --color-brand-700: #0c5f59;
+  --color-brand-800: #0a4f4a;
+  --color-brand-900: #073f3c;
+  /* Near-black green for strong actions ("Vezi detalii", "Toate filtrele"). */
+  --color-deep: #0c3a36;
+  --color-accent: #d28a3d;
+
+  /* Listing type colors: rent = brand teal, sale = brick. */
+  --color-rent: #0f766e;
+  --color-rent-soft: #e6f5f2;
+  --color-sale: #b45309;
+  --color-sale-soft: #fdf2e4;
+
+  --color-ink: #1d2928;
+  --color-ink-strong: #10211f;
+  --color-muted: #64716f;
+  --color-line: #e0e6e1;
+  --color-line-strong: #c9d3cc;
+  --color-canvas: #f7f8f5;
+  --color-canvas-2: #f0f3ef;
+
+  --shadow-xs: 0 1px 2px rgb(21 42 38 / 0.04), 0 3px 10px rgb(21 42 38 / 0.035);
+  --shadow-card: 0 12px 30px rgb(20 48 43 / 0.065), 0 2px 5px rgb(20 48 43 / 0.035);
+  --shadow-pop: 0 24px 58px rgb(17 43 39 / 0.1), 0 6px 18px rgb(17 43 39 / 0.05);
+  --shadow-brand: 0 14px 30px rgb(15 118 110 / 0.24);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-[-0.03em] text-balance text-ink-strong;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+
+  /* Native <dialog> used by the Modal component. */
+  dialog::backdrop {
+    background: rgb(10 20 19 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+}
+
+/* Small uppercase label above section titles. */
+@utility eyebrow {
+  @apply text-xs font-bold tracking-[0.12em] text-brand-700 uppercase;
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+}
+
+/* MapLibre popups and controls, styled to match the app. */
+.maplibregl-ctrl-group {
+  @apply !rounded-lg !shadow-card;
+}
