@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Locuinta.Api/Locuinta.Api.csproj" />
+    <Project Path="src/Locuinta.Application/Locuinta.Application.csproj" />
+    <Project Path="src/Locuinta.Domain/Locuinta.Domain.csproj" />
+    <Project Path="src/Locuinta.Infrastructure/Locuinta.Infrastructure.csproj" />
+  </Folder>
+</Solution>

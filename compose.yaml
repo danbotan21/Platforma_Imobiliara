@@ -1,0 +1,28 @@
+# Mediu local de dezvoltare.
+# Acum: doar baza de date. Mai târziu (etapa DevOps): se adaugă api + frontend.
+#
+# Pornire:  docker compose up -d
+# Oprire:   docker compose down        (datele rămân în volum)
+# Reset:    docker compose down -v     (șterge și datele)
+
+services:
+  db:
+    image: postgis/postgis:17-3.5 # PostgreSQL 17 + PostGIS (pentru hartă)
+    container_name: locuinta-db
+    environment:
+      POSTGRES_DB: locuinta
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres # doar local; aceleași date ca în appsettings.Development.json
+    ports:
+      - "5434:5432" # 5432/5433 sunt ocupate de Internship_Platform
+    volumes:
+      - locuinta-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d locuinta"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  locuinta-db-data:
