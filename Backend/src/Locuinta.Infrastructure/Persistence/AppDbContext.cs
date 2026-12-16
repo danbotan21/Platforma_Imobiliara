@@ -1,12 +1,13 @@
-using Locuinta.Application.Common.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Locuinta.Application.Common.Interfaces;
+using Locuinta.Domain.Listings;
 
 namespace Locuinta.Infrastructure.Persistence;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
 {
-    // Pentru fiecare DbSet din IAppDbContext pui implementarea aici, ex:
-    // public DbSet<Listing> Listings => Set<Listing>();
+
+    public DbSet<Listing> Listings => Set<Listing>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
