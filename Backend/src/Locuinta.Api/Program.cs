@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using Locuinta.Application;
 using Locuinta.Infrastructure;
 using Scalar.AspNetCore;
@@ -10,7 +11,9 @@ builder.Services
     .AddInfrastructure(builder.Configuration);
 
 // Web API
-builder.Services.AddControllers();
+// Enum-urile circulă în JSON ca text ("Rent"), nu ca număr (0).
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 builder.Services.AddHealthChecks();
